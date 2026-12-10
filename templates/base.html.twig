@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="dark">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Welcome!{% endblock %}</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/css/style.css">
+
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+
+        <script>
+            try {
+                if (localStorage.getItem('layout') === 'sidebar') {
+                    document.documentElement.classList.add('sidebar-mode');
+                }
+            } catch (e) {}
+        </script>
+
+        {% block stylesheets %}
+        {% endblock %}
+
+        {% block javascripts %}
+        {% endblock %}
+
+        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
+        {% if frankenphp_hot_reload %}
+        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
+        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
+        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
+        {% endif %}
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-zen" data-bs-theme="dark">
+            <div class="container-fluid">
+                <a class="navbar-brand notranslate" translate="no" href="{{ path('app_eportfolio') }}">Yshem Mostefaoui</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01" aria-controls="navbarColor01" aria-expanded="false" aria-label="Menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarColor01">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_eportfolio') }}">Accueil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Projets</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Compétences</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Contact</a>
+                        </li>
+                    </ul>
+
+                    <ul class="navbar-nav ms-lg-2 me-lg-3">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle notranslate" translate="no" id="langue-actuelle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">FR</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item notranslate" translate="no" href="#" data-lang="fr">Français</a></li>
+                                <li><a class="dropdown-item notranslate" translate="no" href="#" data-lang="en">English (auto)</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><span class="dropdown-item disabled">Autres langues : prochainement</span></li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <button id="layout-toggle" type="button" class="btn btn-zen btn-sm d-none d-lg-inline-block"></button>
+                </div>
+            </div>
+        </nav>
+
+        {% block body %}{% endblock %}
+
+        <div id="google_translate_element" class="d-none"></div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            /* ---- Bascule barre en haut / latérale ---- */
+            const root = document.documentElement;
+            const toggle = document.getElementById('layout-toggle');
+
+            function updateLabel() {
+                toggle.textContent = root.classList.contains('sidebar-mode')
+                    ? '⬆ Barre en haut'
+                    : '⬅ Barre latérale';
+            }
+
+            toggle.addEventListener('click', () => {
+                root.classList.toggle('sidebar-mode');
+                try {
+                    localStorage.setItem('layout', root.classList.contains('sidebar-mode') ? 'sidebar' : 'top');
+                } catch (e) {}
+                updateLabel();
+            });
+
+            updateLabel();
+
+            /* ---- Choix de la langue (Google Traduction) ---- */
+            function langueActuelle() {
+                const m = document.cookie.match(/googtrans=\/fr\/([a-z-]+)/i);
+                return m ? m[1] : 'fr';
+            }
+
+            function changerLangue(lang) {
+                const expire = 'expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
+                if (lang === 'fr') {
+                    document.cookie = 'googtrans=; ' + expire;
+                    document.cookie = 'googtrans=; ' + expire + '; domain=' + location.hostname;
+                } else {
+                    document.cookie = 'googtrans=/fr/' + lang + '; path=/';
+                    document.cookie = 'googtrans=/fr/' + lang + '; path=/; domain=' + location.hostname;
+                }
+                location.reload();
+            }
+
+            const actuelle = langueActuelle();
+            document.getElementById('langue-actuelle').textContent = actuelle.toUpperCase();
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                el.classList.toggle('active', el.dataset.lang === actuelle);
+                el.addEventListener('click', e => {
+                    e.preventDefault();
+                    changerLangue(el.dataset.lang);
+                });
+            });
+
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({
+                    pageLanguage: 'fr',
+                    includedLanguages: 'en',
+                    autoDisplay: false
+                }, 'google_translate_element');
+            }
+        </script>
+        <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    </body>
+</html>

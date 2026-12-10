@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+    <div class="container my-5">
+        <div class="row align-items-center g-4">
+            <div class="col-md-4 text-center">
+                <img src="/images/photo.jpg" alt="Photo de {{ prenom }} {{ nom }}" class="img-fluid rounded-circle photo-zen" style="max-width: 250px;">
+            </div>
+            <div class="col-md-8">
+                <div class="carte-zen">
+                    <h1 class="notranslate" translate="no">{{ prenom }} {{ nom }}</h1>
+                    <h4 class="sous-titre">{{ formation }}</h4>
+                    <p class="mt-3">
+                        Bienvenue sur mon eportfolio. Vous trouverez ici une présentation de mon parcours et de mes projets.
+                    </p>
+                    <a href="#" class="btn btn-primary me-2">Voir mes projets</a>
+                    <a href="#" class="btn btn-zen">Me contacter</a>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="titre-section mt-5 mb-4">En un coup d'œil</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100"><div class="card-body">
+                    <h5 class="card-title">Parcours</h5>
+                    <p class="card-text">À compléter.</p>
+                </div></div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100"><div class="card-body">
+                    <h5 class="card-title">Compétences</h5>
+                    <p class="card-text">À compléter.</p>
+                </div></div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100"><div class="card-body">
+                    <h5 class="card-title">Projets</h5>
+                    <p class="card-text">À compléter.</p>
+                </div></div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
