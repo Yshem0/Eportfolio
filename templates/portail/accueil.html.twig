@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h3 class="vert">Bonjour !</h3>
+            <h1>Je suis <span class="notranslate">{{ prenom }} {{ nom }}</span></h1>
+            <p><span class="etiquette">{{ formation }}</span></p>
+            <p>Bienvenue sur mon eportfolio. Vous y trouverez mon parcours, mes formations et mes projets.</p>
+            <a href="{{ path('app_apropos') }}" class="btn btn-primary">En savoir plus</a>
+        </div>
+        <div class="col-md-6 text-center">
+            <img src="/images/photo.jpg" alt="Photo de {{ prenom }} {{ nom }}" class="img-fluid photo-accueil">
+        </div>
+    </div>
+{% endblock %}

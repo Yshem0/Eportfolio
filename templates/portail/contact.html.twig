@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+    <h1 class="titre-cadre">{{ title }}</h1>
+
+    <p>N'hésitez pas à me contacter !</p>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <p class="card-text">E-mail : <a href="mailto:ton.email@exemple.fr">ton.email@exemple.fr</a></p>
+            <p class="card-text">GitHub : <a href="https://github.com/Yshem0" target="_blank">github.com/Yshem0</a></p>
+            <p class="card-text">LinkedIn : à compléter</p>
+        </div>
+    </div>
+{% endblock %}

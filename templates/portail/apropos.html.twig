@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+    <h1 class="titre-cadre">{{ title }}</h1>
+
+    <p>Je suis <strong class="notranslate">{{ prenom }} {{ nom }}</strong>, étudiant en {{ formation }}.</p>
+    <p>À compléter : présente-toi en quelques lignes.</p>
+
+    <h2>Ce que je fais</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h4 class="card-title">Réseaux</h4>
+                    <p class="card-text">À compléter.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h4 class="card-title">Développement web</h4>
+                    <p class="card-text">À compléter.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h4 class="card-title">Programmation</h4>
+                    <p class="card-text">À compléter.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

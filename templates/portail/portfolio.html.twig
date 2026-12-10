@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+    <h1 class="titre-cadre">{{ title }}</h1>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <span class="etiquette">Web</span>
+                    <h4 class="card-title mt-2">Eportfolio Symfony</h4>
+                    <p class="card-text">À compléter.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <span class="etiquette">Réseaux</span>
+                    <h4 class="card-title mt-2">Analyse de trames</h4>
+                    <p class="card-text">À compléter.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <span class="etiquette">À venir</span>
+                    <h4 class="card-title mt-2">Projet à venir</h4>
+                    <p class="card-text">À compléter.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

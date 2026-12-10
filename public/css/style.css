@@ -1,138 +1,77 @@
-/* ==========================================================
-   ZEN LUX : thème Eportfolio
-   Structure Bootswatch Lux + ambiance bois sombre / lanterne
-   À charger APRÈS Bootstrap
-   ========================================================== */
-
-/* ---------- 1. Variables (palette + variables Bootstrap) ---------- */
+/* ===== Couleurs du thème Zen ===== */
 :root,
 [data-bs-theme="dark"] {
     --zen-noir: #0d0b09;
-    --zen-charbon: #1a1612;
     --zen-bois: #3b2417;
-    --zen-bois-clair: #5a3a26;
     --zen-ambre: #ffb35c;
-    --zen-ambre-clair: #ffd49a;
     --zen-glow: rgba(255, 179, 92, 0.35);
     --zen-feuille: #6aa86f;
     --zen-creme: #eadfce;
 
-    --bs-body-font-family: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --bs-body-font-weight: 400;
-    --bs-body-line-height: 1.7;
     --bs-body-color: #eadfce;
-    --bs-body-color-rgb: 234, 223, 206;
     --bs-body-bg: #0d0b09;
-    --bs-body-bg-rgb: 13, 11, 9;
     --bs-heading-color: #f3e9d8;
-    --bs-emphasis-color: #fff3e0;
-    --bs-secondary-color: rgba(234, 223, 206, 0.65);
-
     --bs-primary: #ffb35c;
     --bs-primary-rgb: 255, 179, 92;
-    --bs-success: #6aa86f;
-    --bs-success-rgb: 106, 168, 111;
-
     --bs-link-color: #ffb35c;
     --bs-link-color-rgb: 255, 179, 92;
-    --bs-link-hover-color: #ffd49a;
-    --bs-link-hover-color-rgb: 255, 212, 154;
-
     --bs-border-color: rgba(255, 179, 92, 0.2);
-    --bs-border-radius: 0;
-    --bs-border-radius-sm: 0;
-    --bs-border-radius-lg: 0;
-    --bs-border-radius-xl: 0;
 }
 
-/* ---------- 2. Base ---------- */
-html { scroll-behavior: smooth; }
-
+/* ===== Page ===== */
 body {
-    font-family: var(--bs-body-font-family);
-    min-height: 100vh;
+    color: var(--zen-creme);
     background:
-        radial-gradient(ellipse at 85% 0%, rgba(255, 179, 92, 0.16), transparent 55%),
-        linear-gradient(rgba(13, 11, 9, 0.55), rgba(13, 11, 9, 0.88)),
-        url('/images/fond.png') center 70% / cover no-repeat,
+        linear-gradient(rgba(13, 11, 9, 0.6), rgba(13, 11, 9, 0.9)),
+        url('/images/fond.png') center / cover fixed,
         #0d0b09;
-    background-attachment: fixed;
-    animation: apparition 0.8s ease both;
 }
 
-@keyframes apparition {
-    from { opacity: 0; transform: translateY(8px); }
-    to   { opacity: 1; transform: none; }
-}
-
-h1, h2, h3, h4, h5, h6, .navbar-brand {
+h1, h2, h3, h4, .navbar-brand {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-}
-h1 { font-size: calc(2rem + 1.5vw); }
-
-a { transition: color 0.4s ease, text-shadow 0.4s ease; }
-a:hover { text-shadow: 0 0 10px var(--zen-glow); }
-
-hr {
-    border-color: var(--zen-ambre);
-    opacity: 0.25;
+    color: #f3e9d8;
 }
 
-::selection { background: rgba(255, 179, 92, 0.35); color: #fff; }
-
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: var(--zen-noir); }
-::-webkit-scrollbar-thumb { background: var(--zen-bois); border: 2px solid var(--zen-noir); }
-::-webkit-scrollbar-thumb:hover { background: var(--zen-bois-clair); }
-
-.sous-titre { color: var(--zen-feuille); }
-
-.titre-section {
-    display: inline-block;
-    padding-bottom: 0.4rem;
-    border-bottom: 1px solid var(--zen-ambre);
-    box-shadow: 0 6px 12px -8px var(--zen-glow);
+/* Le contenu fait au moins la hauteur de l'écran,
+   pour qu'on puisse toujours descendre un peu */
+.contenu {
+    padding: 3rem;
+    min-height: 100vh;
 }
 
-/* ---------- 3. Navbar (horizontale par défaut) ---------- */
+/* ===== Navbar (en haut) ===== */
 .navbar-zen {
-    --bs-navbar-color: var(--zen-creme);
-    --bs-navbar-hover-color: var(--zen-ambre);
-    --bs-navbar-active-color: var(--zen-ambre);
-    --bs-navbar-brand-color: var(--zen-ambre);
-    --bs-navbar-brand-hover-color: var(--zen-ambre-clair);
     background: linear-gradient(90deg, #140d08, var(--zen-bois));
     border-bottom: 1px solid rgba(255, 179, 92, 0.25);
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
-    padding-top: 0.9rem;
-    padding-bottom: 0.9rem;
 }
 
 .navbar-zen .navbar-brand {
-    font-size: 1.6rem;
-    transition: text-shadow 0.4s ease, color 0.4s ease;
+    color: var(--zen-ambre);
+    font-size: 1.5rem;
+    transition: text-shadow 0.4s ease;
 }
+
 .navbar-zen .navbar-brand:hover {
     text-shadow: 0 0 14px var(--zen-glow), 0 0 30px rgba(255, 179, 92, 0.2);
 }
 
-/* Style Lux : liens en majuscules espacées */
 .navbar-zen .nav-link {
     position: relative;
+    color: var(--zen-creme);
     text-transform: uppercase;
     letter-spacing: 0.1rem;
     font-size: 0.75rem;
     font-weight: 600;
     transition: color 0.4s ease, text-shadow 0.4s ease;
 }
-.navbar-zen .nav-link:hover,
-.navbar-zen .nav-link:focus {
+
+.navbar-zen .nav-link:hover {
     color: var(--zen-ambre);
     text-shadow: 0 0 12px var(--zen-glow), 0 0 26px rgba(255, 179, 92, 0.2);
 }
-/* Soulignement lumineux qui se déploie au survol (sauf menu déroulant) */
+
+/* Soulignement lumineux qui se déploie sous le lien au survol */
 .navbar-zen .nav-link:not(.dropdown-toggle)::after {
     content: '';
     position: absolute;
@@ -141,216 +80,178 @@ hr {
     bottom: 0.2rem;
     height: 1px;
     background: var(--zen-ambre);
-    box-shadow: 0 0 8px var(--zen-glow);
+    box-shadow: 0 0 8px var(--zen-glow), 0 0 16px var(--zen-glow);
     transform: scaleX(0);
     transition: transform 0.4s ease;
 }
-.navbar-zen .nav-link:not(.dropdown-toggle):hover::after { transform: scaleX(1); }
 
-.navbar-zen .navbar-toggler {
-    border-color: rgba(255, 179, 92, 0.4);
-    transition: box-shadow 0.4s ease;
-}
-.navbar-zen .navbar-toggler:hover,
-.navbar-zen .navbar-toggler:focus {
-    box-shadow: 0 0 14px var(--zen-glow);
+.navbar-zen .nav-link:not(.dropdown-toggle):hover::after {
+    transform: scaleX(1);
 }
 
-/* ---------- 4. Navbar en mode barre latérale ---------- */
-@media (min-width: 992px) {
-    html.sidebar-mode body { padding-left: 230px; }
-
-    html.sidebar-mode .navbar-zen {
-        position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        width: 230px;
-        overflow-y: auto;
-        align-items: flex-start;
-        padding: 2rem 0;
-        background: linear-gradient(180deg, #140d08, var(--zen-bois));
-        border-bottom: none;
-        border-right: 1px solid rgba(255, 179, 92, 0.25);
-    }
-    html.sidebar-mode .navbar-zen > .container-fluid {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    html.sidebar-mode .navbar-zen .navbar-collapse {
-        flex-direction: column;
-        align-items: flex-start;
-        width: 100%;
-    }
-    html.sidebar-mode .navbar-zen .navbar-nav {
-        flex-direction: column;
-        width: 100%;
-    }
-    html.sidebar-mode .navbar-zen .navbar-brand { margin-bottom: 1.5rem; }
-    html.sidebar-mode #layout-toggle { margin-top: 1.5rem; }
-}
-
-/* ---------- 5. Boutons : style Lux + lueur de lanterne ---------- */
-.btn {
-    text-transform: uppercase;
-    letter-spacing: 0.1rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.8rem 1.6rem;
-    border-radius: 0;
-    transition: all 0.4s ease;
-}
-.btn-sm { padding: 0.5rem 1rem; }
-
-.btn-primary,
-.btn-outline-primary,
-.btn-zen {
-    --bs-btn-color: #ffb35c;
-    --bs-btn-bg: transparent;
-    --bs-btn-border-color: rgba(255, 179, 92, 0.55);
-    --bs-btn-hover-color: #fff3e0;
-    --bs-btn-hover-bg: rgba(255, 179, 92, 0.12);
-    --bs-btn-hover-border-color: #ffb35c;
-    --bs-btn-active-color: #fff3e0;
-    --bs-btn-active-bg: rgba(255, 179, 92, 0.22);
-    --bs-btn-active-border-color: #ffb35c;
-    --bs-btn-focus-shadow-rgb: 255, 179, 92;
-}
-.btn-primary:hover,
-.btn-primary:focus,
-.btn-outline-primary:hover,
-.btn-outline-primary:focus,
-.btn-zen:hover,
-.btn-zen:focus {
-    box-shadow:
-        0 0 12px rgba(255, 179, 92, 0.35),
-        0 0 34px rgba(255, 179, 92, 0.18),
-        inset 0 0 14px rgba(255, 179, 92, 0.12);
-}
-
-/* ---------- 6. Cartes (verre fumé devant l'image) ---------- */
-.card,
-.carte-zen {
-    background: rgba(20, 15, 10, 0.55);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 179, 92, 0.18);
-    border-radius: 0;
-    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
-}
-.carte-zen { padding: 2rem; }
-
-.card { transition: all 0.4s ease; }
-.card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(255, 179, 92, 0.55);
-    box-shadow: 0 0 26px rgba(255, 179, 92, 0.22), 0 8px 40px rgba(0, 0, 0, 0.6);
-}
-
-/* ---------- 7. Photo de profil (lueur qui respire) ---------- */
-@keyframes lanterne {
-    0%, 100% { box-shadow: 0 0 25px rgba(255, 179, 92, 0.25); }
-    50%      { box-shadow: 0 0 45px rgba(255, 179, 92, 0.45); }
-}
-.photo-zen {
-    border: 2px solid rgba(255, 179, 92, 0.5);
-    animation: lanterne 4s ease-in-out infinite;
-}
-
-/* ---------- 8. Formulaires, badges, listes, tableaux ---------- */
-.form-control,
-.form-select {
-    background-color: rgba(20, 15, 10, 0.6);
+.dropdown-menu {
+    background: #140d08;
     border: 1px solid rgba(255, 179, 92, 0.25);
-    color: var(--zen-creme);
-    border-radius: 0;
-    transition: all 0.4s ease;
-}
-.form-control:focus,
-.form-select:focus {
-    background-color: rgba(20, 15, 10, 0.8);
-    border-color: var(--zen-ambre);
-    color: #fff3e0;
-    box-shadow: 0 0 14px var(--zen-glow);
-}
-.form-control::placeholder { color: rgba(234, 223, 206, 0.4); }
-.form-label {
-    text-transform: uppercase;
-    letter-spacing: 0.1rem;
-    font-size: 0.75rem;
 }
 
-.badge {
-    text-transform: uppercase;
-    letter-spacing: 0.08rem;
-    font-weight: 600;
-    border-radius: 0;
-}
-.badge.bg-primary { background-color: var(--zen-bois-clair) !important; color: var(--zen-ambre); }
-
-.list-group-item {
-    background: rgba(20, 15, 10, 0.5);
-    border-color: rgba(255, 179, 92, 0.15);
+.dropdown-item {
     color: var(--zen-creme);
     transition: all 0.4s ease;
 }
-.list-group-item:hover { background: rgba(255, 179, 92, 0.08); }
 
-.table { --bs-table-bg: transparent; --bs-table-color: var(--zen-creme); }
-
-/* ---------- 9. Menu déroulant (langues) ---------- */
-.navbar-zen .dropdown-menu {
-    background: rgba(20, 15, 10, 0.95);
-    border: 1px solid rgba(255, 179, 92, 0.25);
-    border-radius: 0;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
-}
-.navbar-zen .dropdown-item {
-    color: var(--zen-creme);
-    text-transform: uppercase;
-    letter-spacing: 0.1rem;
-    font-size: 0.75rem;
-    transition: all 0.4s ease;
-}
-.navbar-zen .dropdown-item:hover,
-.navbar-zen .dropdown-item:focus {
+.dropdown-item:hover {
     background: rgba(255, 179, 92, 0.1);
     color: var(--zen-ambre);
     text-shadow: 0 0 12px var(--zen-glow);
 }
-.navbar-zen .dropdown-item.active {
-    background: rgba(255, 179, 92, 0.18);
+
+/* ===== Pilule d'icônes (cachée au départ) ===== */
+.pilule {
+    position: fixed;
+    right: 18px;
+    top: 50%;
+    transform: translate(80px, -50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.5rem 0.4rem;
+    background: linear-gradient(180deg, #140d08, var(--zen-bois));
+    border: 1px solid rgba(255, 179, 92, 0.35);
+    border-radius: 999px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 179, 92, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    z-index: 1040;
+}
+
+/* Elle apparaît quand la moitié de la navbar a disparu */
+body.scrolled .pilule {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+}
+
+.pilule a {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--zen-creme);
+    text-decoration: none;
+    transition: all 0.4s ease;
+}
+
+.pilule a:hover {
     color: var(--zen-ambre);
-}
-.navbar-zen .dropdown-item.disabled {
-    color: rgba(234, 223, 206, 0.45);
-    font-style: italic;
-    text-transform: none;
-    letter-spacing: 0;
-}
-.navbar-zen .dropdown-divider { border-color: rgba(255, 179, 92, 0.2); }
-
-/* En barre latérale, le menu s'ouvre vers le bas, dans la barre */
-@media (min-width: 992px) {
-    html.sidebar-mode .navbar-zen .dropdown-menu {
-        position: static;
-        width: 100%;
-        background: transparent;
-        border: 0;
-        box-shadow: none;
-    }
+    text-shadow: 0 0 12px var(--zen-glow);
+    box-shadow: 0 0 14px var(--zen-glow), inset 0 0 10px rgba(255, 179, 92, 0.15);
 }
 
-/* ---------- 10. Masquer l'interface de Google Traduction ---------- */
-iframe.skiptranslate,
-.goog-te-banner-frame { display: none !important; }
+/* Petite ligne lumineuse sous l'icône au survol */
+.pilule a::after {
+    content: '';
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    bottom: 4px;
+    height: 1px;
+    background: var(--zen-ambre);
+    box-shadow: 0 0 8px var(--zen-glow), 0 0 16px var(--zen-glow);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.pilule a:hover::after {
+    transform: scaleX(1);
+}
+
+/* ===== Titres encadrés ===== */
+.titre-cadre {
+    text-align: center;
+    padding: 1rem;
+    margin-bottom: 2rem;
+    border: 1px dotted var(--zen-ambre);
+    text-shadow: 0 0 18px var(--zen-glow);
+}
+
+/* ===== Cartes ===== */
+.card {
+    background: rgba(20, 15, 10, 0.6);
+    border: 1px solid rgba(255, 179, 92, 0.2);
+    color: var(--zen-creme);
+    transition: all 0.4s ease;
+}
+
+.card:hover {
+    border-color: var(--zen-ambre);
+    box-shadow: 0 0 25px rgba(255, 179, 92, 0.25);
+}
+
+/* ===== Boutons avec lueur ===== */
+.btn-primary {
+    background: transparent;
+    color: var(--zen-ambre);
+    border: 1px solid var(--zen-ambre);
+    transition: all 0.4s ease;
+}
+
+.btn-primary:hover {
+    background: rgba(255, 179, 92, 0.12);
+    color: #fff3e0;
+    border-color: var(--zen-ambre);
+    box-shadow: 0 0 12px rgba(255, 179, 92, 0.4), 0 0 30px rgba(255, 179, 92, 0.2);
+}
+
+/* ===== Accueil ===== */
+.photo-accueil {
+    border: 2px solid var(--zen-ambre);
+    box-shadow: 0 0 30px var(--zen-glow);
+}
+
+.etiquette {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    background: var(--zen-ambre);
+    color: #140d08;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.vert {
+    color: var(--zen-feuille);
+}
+
+/* ===== Masquer la barre de Google Traduction ===== */
+iframe.skiptranslate { display: none !important; }
 body { top: 0 !important; }
-#goog-gt-tt, .goog-tooltip, .goog-tooltip:hover { display: none !important; }
-.goog-text-highlight { background: none !important; box-shadow: none !important; }
 
-/* ---------- 11. Accessibilité ---------- */
-:focus-visible { outline: 2px solid var(--zen-ambre); outline-offset: 2px; }
+/* ===== Barre de défilement ===== */
 
-@media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
+/* Firefox */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--zen-bois) #0d0b09;
+}
+
+/* Chrome, Edge, Opera */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0d0b09;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--zen-bois), #5a3a26);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--zen-ambre);
+    box-shadow: 0 0 10px var(--zen-glow);
 }
